@@ -161,7 +161,7 @@ to disarm.
 ## Wiring
 
 <p align="center">
-  <img src="docs/schematic.svg" alt="Flight controller interconnect schematic" width="980">
+  <img src="docs/schematic.svg" alt="Wiring diagram: Blue Pill pins wired to each sensor, ESC, receiver and radio" width="980">
 </p>
 
 <details>
@@ -194,7 +194,7 @@ count by 112.81. A 10k/1k divider into a 12-bit ADC on a 3.3 V reference gives
 
 </details>
 
-`docs/make_schematic.py` regenerates the schematic from the firmware, so it
+`docs/make_schematic.py` regenerates this diagram from the firmware pin map, so it
 stays in step with the code.
 
 ## How it works
