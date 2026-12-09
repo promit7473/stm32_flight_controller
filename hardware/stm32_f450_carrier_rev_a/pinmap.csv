@@ -31,9 +31,10 @@ U3 HMC5883L,1,+3V3,,Verify actual module pin order
 U3 HMC5883L,2,GND,,
 U3 HMC5883L,3,SCL,PB10,I2C2 clock
 U3 HMC5883L,4,SDA,PB11,I2C2 data
-U4 MS5611,1,+3V3,,Verify actual module pin order
+U4 MS5611,1,+3V3,,GY-63 VCC (module has its own LDO; 3.3 V input as on the flown build)
 U4 MS5611,2,GND,,
 U4 MS5611,3,SCL,PB10,I2C2 clock
 U4 MS5611,4,SDA,PB11,I2C2 data
 U4 MS5611,5,CSB=GND,,Selects address 0x77 (CSB high would give 0x76)
-U4 MS5611,6,PS=+3V3,,Select I2C
+U4 MS5611,6,SDO,,Not connected (SPI data out only)
+U4 MS5611,7,PS,,Not connected: 1k pull-up on the GY-63 selects I2C

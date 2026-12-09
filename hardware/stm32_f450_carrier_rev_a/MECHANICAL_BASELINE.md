@@ -37,7 +37,11 @@ Clone modules are not mechanically standardized. Print `board-layout.svg` at
 100%, place the real modules over it, and verify:
 
 1. Blue Pill header row spacing and USB/front orientation.
-2. GY-521, GY-271, and GY-63 header order and pitch.
+2. GY-521, GY-271, and GY-63 header order and pitch. U4 follows the GY-63
+   7-pin order VCC, GND, SCL, SDA, CSB, SDO, PS: CSB is grounded for 0x77,
+   SDO and PS are left open (the module pulls PS high for I2C).
+   Many modules sold as "GY-271" now carry a QMC5883L (address 0x0D) instead
+   of the HMC5883L (0x1E) the firmware drives. Check the chip marking.
 3. GPS connector TX/RX order and supply voltage.
 4. Receiver output is PPM/CPPM sum on PA0, not six separate PWM leads.
 5. Battery-sense input will not exceed the STM32 ADC range for the chosen pack.

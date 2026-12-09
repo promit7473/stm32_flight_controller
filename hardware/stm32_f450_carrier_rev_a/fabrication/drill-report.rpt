@@ -1,5 +1,5 @@
 Drill report for stm32_f450_carrier_rev_a.kicad_pcb
-Created on 2026-12-09T22:30:19+0600
+Created on 2026-12-09T22:40:51+0600
 
 Copper Layer Stackup:
     =============================================================
@@ -11,9 +11,9 @@ Drill file 'stm32_f450_carrier_rev_a-PTH.drl' contains
     plated through holes:
     =============================================================
     T1  0.400mm  0.0157"  (58 holes)
-    T2  1.000mm  0.0394"  (85 holes)
+    T2  1.000mm  0.0394"  (86 holes)
 
-    Total plated holes count 143
+    Total plated holes count 144
 
 
 Drill file 'stm32_f450_carrier_rev_a-NPTH.drl' contains
