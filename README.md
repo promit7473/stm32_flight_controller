@@ -131,8 +131,8 @@ comes from there.
 | Sketch | Board (FQBN) | Flash | RAM |
 | --- | --- | --- | --- |
 | `firmware/flight_controller` | `Arduino_STM32:STM32F1:genericSTM32F103C` | 43 280 B (66%) | 4 072 B (19%) |
-| `firmware/test_bench` | `Arduino_STM32:STM32F1:genericSTM32F103C` | 40 088 B (61%) | 2 616 B (12%) |
-| `firmware/telemetry_receiver` | `arduino:avr:uno` | 9 424 B (29%) | 660 B (32%) |
+| `firmware/test_bench` | `Arduino_STM32:STM32F1:genericSTM32F103C` | 40 112 B (61%) | 2 616 B (12%) |
+| `firmware/telemetry_receiver` | `arduino:avr:uno` | 9 426 B (29%) | 662 B (32%) |
 
 The figures come from a clean build of this tree.
 
