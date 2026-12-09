@@ -284,7 +284,8 @@ regulations, and fly only where it is safe and legal.
 
 ## License and acknowledgements
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). See [NOTICE.md](NOTICE.md) for the
+terms that apply to firmware derived from YMFC-32.
 
 The firmware started from Joop Brokking's open-source YMFC-32 project and has
 since been substantially reworked:
