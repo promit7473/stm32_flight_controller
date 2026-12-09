@@ -35,5 +35,5 @@ U4 MS5611,1,+3V3,,Verify actual module pin order
 U4 MS5611,2,GND,,
 U4 MS5611,3,SCL,PB10,I2C2 clock
 U4 MS5611,4,SDA,PB11,I2C2 data
-U4 MS5611,5,CSB=+3V3,,Select address 0x77
+U4 MS5611,5,CSB=GND,,Selects address 0x77 (CSB high would give 0x76)
 U4 MS5611,6,PS=+3V3,,Select I2C
