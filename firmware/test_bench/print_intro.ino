@@ -2,7 +2,7 @@ void print_intro(void) {
   Serial.println(F(""));
   Serial.println(F(""));
   Serial.println(F("==================================================="));
-  Serial.println(F("          YMFC-32 quadcopter setup tool"));
+  Serial.println(F("        STM32 flight controller setup tool"));
   Serial.println(F("==================================================="));
   Serial.println(F("a = Read the receiver input pulses"));
   Serial.println(F("b = I2C scanner to detect any I2C sensors attached"));

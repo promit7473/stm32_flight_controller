@@ -1,7 +1,7 @@
 void i2c_scanner(void) {
-  //The YMFC-32 flight controller expects some I2C devices. So let's print them on the
+  //The flight controller expects some I2C devices. So let's print them on the
   //serial monitor as a reminder
-  Serial.println("The YMFC-32 needs the following devices:");
+  Serial.println("The flight controller needs the following devices:");
   Serial.println("0x1E = HMC5883L compass");
   Serial.println("0x68 = MPU-6050 gyro/accelerometer");
   Serial.println("0x77 = MS5611 barometer");

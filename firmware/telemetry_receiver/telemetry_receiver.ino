@@ -61,7 +61,7 @@ void setup() {
   lcd.begin(16, 2);                                                         // set up the LCD's number of columns and rows.
   // Print a welcome message to the LCD.
   lcd.setCursor(4, 0);
-  lcd.print("YMFC-32");
+  lcd.print("STM32 FC");
   lcd.setCursor(3, 1);
   lcd.print("telemetry");
   //Create a signal to indicate the start of the program.
@@ -414,7 +414,7 @@ void get_data(void){
     last_receive = millis();                                                              //Remember when this reception has arived.
     receive_start_detect = 1;                                                             //Reset the receive_start_detect variable to 1.
     //In the following lines the different variables are restored from the valid data stream.
-    //The name of the variables are the same as in the YMFC-32 flight controller program.
+    //The name of the variables are the same as in the flight controller firmware.
     error = receive_buffer[0];
     flight_mode = receive_buffer[1];
     battery_voltage = (float)receive_buffer[2]/10.0;
