@@ -16,7 +16,7 @@ used by the STM32 flight-controller firmware.
 - `pinmap.csv` — connector-to-MCU mapping.
 - `BOM.csv` — assembly bill of materials.
 - `drc.rpt` — KiCad DRC result (zero violations; zero unconnected pads).
-- `functional-schematic.svg` — firmware-level wiring reference from the source repository.
+- `functional-schematic.svg` — firmware-level wiring diagram (a copy of `docs/schematic.svg`; regenerate with `python3 docs/make_schematic.py`).
 - There is no native `.kicad_sch` schematic or ERC report yet.
 - `fabrication/` — Gerbers, plated/non-plated drill files, and drill maps.
 
