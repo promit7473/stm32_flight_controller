@@ -23,6 +23,8 @@ J10 GPS,1,GPS_RX,PA9,MCU TX to GPS RX
 J10 GPS,2,GPS_TX,PA10,GPS TX to MCU RX
 J10 GPS,3,+5V,,Module supply
 J10 GPS,4,GND,,Ground
+J11 5V input,1,5V_IN,,Optional external 5 V (UBEC/power module); F1 500 mA PTC then D3 SS14 to the 5 V rail
+J11 5V input,2,GND,,Ground
 U2 MPU6050,1,+3V3,,Verify actual module pin order
 U2 MPU6050,2,GND,,
 U2 MPU6050,3,SCL,PB10,I2C2 clock
