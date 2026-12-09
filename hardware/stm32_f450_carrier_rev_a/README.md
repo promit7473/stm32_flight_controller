@@ -34,6 +34,8 @@ model is not bundled in Git because its redistribution license is unconfirmed.
 See `MODEL_SOURCES.md` for the optional download and placement instructions.
 Without it, KiCad will omit the Blue Pill body from the 3D view; copper and
 fabrication outputs are unaffected. The sensor models remain approximate illustrations.
+The renders predate the 7-pin U4 (GY-63) footprint and still show a 6-pin
+barometer model; copper, Gerbers and `board-layout.svg` are current.
 The revised placement removes the modeled overlap and sensor overhang.
 Verify real module envelopes and orientation before manufacture; copper DRC
 does not establish module compatibility. Previous exports used incorrect
