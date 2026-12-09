@@ -27,9 +27,14 @@ void read_compass() {
   compass_y_horizontal = (float)compass_y * cos(roll_angle * 0.0174533) + (float)compass_z * sin(roll_angle * 0.0174533);
 
   //Now that the horizontal values are known the heading can be calculated. With the following lines of code the heading is calculated in degrees.
-  //Please note that the atan2 uses radians in stead of degrees. That is why the 180/3.14 is used.
-  if (compass_y_horizontal < 0)actual_compass_heading = 180 + (180 + ((atan2(compass_y_horizontal, compass_x_horizontal)) * (180 / 3.14)));
-  else actual_compass_heading = (atan2(compass_y_horizontal, compass_x_horizontal)) * (180 / 3.14);
+  //Please note that the atan2 uses radians in stead of degrees, hence the conversion factor (finding 2: see config.h).
+#if FIX_COMPASS_RAD_TO_DEG
+  const double compass_rad_to_deg = RAD_TO_DEG;
+#else
+  const double compass_rad_to_deg = (180 / 3.14);
+#endif
+  if (compass_y_horizontal < 0)actual_compass_heading = 180 + (180 + ((atan2(compass_y_horizontal, compass_x_horizontal)) * compass_rad_to_deg));
+  else actual_compass_heading = (atan2(compass_y_horizontal, compass_x_horizontal)) * compass_rad_to_deg;
 
   actual_compass_heading += declination;                                 //Add the declination to the magnetic compass heading to get the geographic north.
   if (actual_compass_heading < 0) actual_compass_heading += 360;         //If the compass heading becomes smaller then 0, 360 is added to keep it in the 0 till 360 degrees range.

@@ -235,8 +235,8 @@ slower would silently skew the attitude estimate.
 **Full derivation:** [docs/flight-control-theory.md](docs/flight-control-theory.md)
 covers sensor scaling, the complementary filter, the cascade, the X-quad mixer
 matrix, MS5611 compensation, GPS hold in the north-east frame and heading lock.
-It also lists three known firmware issues that are documented and left unfixed
-because fixing them changes how the aircraft flies.
+It also lists the known firmware issues. Fixes that change how the aircraft
+flies are opt-in switches in `config.h`, off by default.
 
 ## Repository layout
 
@@ -257,8 +257,9 @@ media/                        build photos, flight GIF and footage
 - [ ] **Return-to-home (RTH)** on signal loss, button press and low battery
   ([#1](https://github.com/promit7473/stm32_flight_controller/issues/1))
 - [ ] **PlatformIO / VS Code build** alongside the Arduino IDE
-- [ ] Fix the three documented findings behind a build flag and flight-test them
-- [ ] Replace software `pow(2, n)` with constants to recover loop-time margin
+- [x] Replace software `pow(2, n)` with exact constants to recover loop-time margin
+- [x] Opt-in `config.h` fixes for the two behaviour-changing findings
+- [ ] Flight-test those fixes and make them the default
 - [ ] Build and bench-test the Rev A carrier PCB
 - [ ] Native KiCad schematic and full electrical review for the carrier
 

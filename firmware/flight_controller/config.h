@@ -116,6 +116,24 @@ static const uint8_t COMPASS_I2C_ADDRESS    = 0x1E;  // HMC5883L
 static const uint8_t BATTERY_SENSE_PIN = 4;   // analog, port A4
 
 // ---------------------------------------------------------------------------
+// Opt-in fixes for known issues (docs/flight-control-theory.md, "Findings")
+// ---------------------------------------------------------------------------
+// Both default to 0, which builds the exact firmware that was flown. Set one
+// to 1 only when you are ready to flight-test it: each changes how the
+// aircraft behaves.
+//
+// Finding 1: the guard in vertical_speed.ino reads "x < 400 || x > 400",
+// which is true for everything except exactly 400, so it never gates. 1 makes
+// it the intended symmetric dead band "x < -400 || x > 400". Expect altitude
+// hold to bleed off integrated vertical acceleration less often.
+#define FIX_VERTICAL_ACCEL_DEAD_BAND 0
+//
+// Finding 2: compass.ino converts radians to degrees with 180 / 3.14 instead
+// of 180 / pi, a 0.05% scale error (about 0.18 deg over a full turn). 1 uses
+// the core's exact RAD_TO_DEG.
+#define FIX_COMPASS_RAD_TO_DEG 0
+
+// ---------------------------------------------------------------------------
 // Rate controller state
 // ---------------------------------------------------------------------------
 // Gains and state travel together so that one function can serve all three

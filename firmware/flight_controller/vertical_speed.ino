@@ -22,7 +22,11 @@ void vertical_acceleration_calculations(void) {
 
 
   acc_alt_integrated += accel_magnitude - acc_z_average_total;
-  if (accel_magnitude - acc_z_average_total < 400 || accel_magnitude - acc_z_average_total > 400) {
+#if FIX_VERTICAL_ACCEL_DEAD_BAND
+  if (accel_magnitude - acc_z_average_total < -400 || accel_magnitude - acc_z_average_total > 400) {
+#else
+  if (accel_magnitude - acc_z_average_total < 400 || accel_magnitude - acc_z_average_total > 400) {  //Finding 1: see config.h.
+#endif
     if (accel_z_short_average_total / 25 - acc_z_average_total < 500 && accel_z_short_average_total / 25 - acc_z_average_total > -500)
       if (acc_alt_integrated > 200)acc_alt_integrated -= 200;
       else if (acc_alt_integrated < -200)acc_alt_integrated += 200;

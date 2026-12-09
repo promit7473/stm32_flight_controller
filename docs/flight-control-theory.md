@@ -328,34 +328,43 @@ and why exceeding 4050 µs sets an error. The margin is thin: 4050 µs against a
 
 ## Findings
 
-The firmware cleanup was meant to leave flight behaviour unchanged, so the
-following were **documented rather than silently changed**. Fixing any of them
-alters how the aircraft flies, so that decision belongs to whoever flies it.
+The firmware cleanup was meant to leave flight behaviour unchanged, so issues
+that would alter how the aircraft flies were **documented rather than silently
+changed**. Their fixes are available as switches in `config.h`. Both default
+to `0`, and with both at `0` the build is byte-for-byte identical to the flown
+firmware. Turn one on only when you are ready to flight-test it.
+
+| # | Issue | Status | Switch |
+| --- | --- | --- | --- |
+| 1 | Tautological guard in the vertical-acceleration filter | opt-in fix | `FIX_VERTICAL_ACCEL_DEAD_BAND` |
+| 2 | π approximated as 3.14 in the heading calculation | opt-in fix | `FIX_COMPASS_RAD_TO_DEG` |
+| 3 | Software `pow()` for powers of two | fixed | — |
 
 **1. A tautological guard in the vertical-acceleration filter.**
 `vertical_speed.ino` reads:
 
 ```c
-if (acc_total_vector - acc_z_average_total < 400 || acc_total_vector - acc_z_average_total > 400)
+if (accel_magnitude - acc_z_average_total < 400 || accel_magnitude - acc_z_average_total > 400)
 ```
 
 The condition is `x < 400 || x > 400`, true for every value of `x` except
 exactly 400, so the guard never gates anything. The intent was almost
-certainly a symmetric dead band, `x < -400 || x > 400`. Correcting it would
-change how aggressively the integrated vertical acceleration is bled off, and
-therefore the feel of altitude hold.
+certainly a symmetric dead band, `x < -400 || x > 400`, which is what
+`FIX_VERTICAL_ACCEL_DEAD_BAND 1` compiles. It changes how often the integrated
+vertical acceleration is bled off, and therefore the feel of altitude hold.
 
 **2. `π` approximated as 3.14 in the heading calculation.**
 `compass.ino` converts the `atan2` result with `180 / 3.14` where the rest of
 the codebase uses the correct `57.296`. The ratio is
 $\frac{180/3.14}{180/\pi} = 1.00051$, a 0.05% scale error, about 0.18° over a
 full rotation. Small, but it makes heading disagree slightly with every other
-angle in the system.
+angle in the system. `FIX_COMPASS_RAD_TO_DEG 1` uses the core's exact
+`RAD_TO_DEG`.
 
-**3. Software `pow()` for powers of two.**
-The pressure computation calls `pow(2,7)`, `pow(2,8)`, `pow(2,15)` and
-`pow(2,21)`. On a core without an FPU each is a software floating-point
-routine costing hundreds of cycles, where the values are exact compile-time
-constants. Replacing them is provably identical numerically, and is the single
-cheapest way to buy back loop-time margin (§8).
-
+**3. Software `pow()` for powers of two (fixed).**
+The original pressure computation called `pow(2,7)`, `pow(2,8)`, `pow(2,15)`
+and `pow(2,21)`. On a core without an FPU each is a software floating-point
+routine costing hundreds of cycles, although the values are exact constants.
+They are now the literals `128.0`, `256.0`, `32768.0` and `2097152.0`. Each
+power of two is exactly representable as a `double`, so the results are
+identical, and the loop gets the time back (§8).
