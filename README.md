@@ -285,4 +285,16 @@ regulations, and fly only where it is safe and legal.
 
 Released under the [MIT License](LICENSE).
 
-The control core began from Joop Brokking's open-source YMFC-32 project.
+The firmware started from Joop Brokking's open-source YMFC-32 project and has
+since been substantially reworked:
+
+- **Restructured** into named modules, with identifiers renamed to describe what
+  they hold.
+- **Configuration extracted** into `config.h`, with one shared rate controller
+  for all three axes.
+- **`loop()` split** into named phases.
+- **Re-tuned and flight-tested** on this airframe over several years.
+
+The rest is original to this project: the custom carrier PCB, the generated
+wiring schematic, the flight-footage tooling, the control-theory
+documentation, and the analysis of known firmware issues.
